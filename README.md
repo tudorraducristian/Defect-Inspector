@@ -3,7 +3,10 @@
 Visual quality inspection station. It learns only from good parts and flags what looks
 different.
 
-![A nut goes under the camera and the station shows OK or DEFECT](docs/media/demo.gif)
+![The station page: a good M10 nut gets OK with score 0.0798; a nut with a marker line gets DEFECT with score 0.4744, the marked area colored red; threshold 0.13](docs/media/demo.gif)
+
+<sub>The station page replaying two photos taken at the station: a good nut, then a nut with a
+marker line. Model retrained on four office lights, threshold 0.13.</sub>
 
 <table>
 <tr>
@@ -86,7 +89,8 @@ on the GPU. This is the model alone; the full path from camera to verdict on the
 measured in the next stage.
 
 **Limits.** The model is sensitive to lighting: a good part can score above the threshold
-under a light it has not seen. A retraining on four office lights is in progress. Shallow
+under a light it has not seen. The model in the demo above was retrained on four office
+lights, but in a live test under the light of another day it still flagged a good nut. Shallow
 dents are hard to see even by eye.
 
 ## How it was built
